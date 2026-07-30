@@ -114,8 +114,8 @@ function HomePage() {
         </a>
         <a className="hero-panel hero-panel-plants" href="#plants">
           <img
-            src="https://images.unsplash.com/photo-1614594575810-58f517a0be1c?auto=format&fit=crop&w=1200&q=90"
-            alt="Lush houseplants filling a bright shop corner"
+            src="https://images.unsplash.com/photo-1742459797518-5c8cec12e373?auto=format&fit=crop&w=1200&q=90"
+            alt="Leafy houseplants arranged on a wooden table"
           />
           <div className="hero-panel-copy">
             <h2>PLANTS</h2>
@@ -124,8 +124,8 @@ function HomePage() {
         </a>
         <Link className="hero-panel hero-panel-rescued" to="/welfare">
           <img
-            src="https://images.unsplash.com/photo-1569396116180-210c182bedb8?auto=format&fit=crop&w=1200&q=90"
-            alt="Rescued chickens roaming freely outdoors"
+            src="/images/rescued-hen.jpg"
+            alt="A rescued hen standing outside the barber shop"
           />
           <div className="hero-panel-copy">
             <h2>RESCUED</h2>
