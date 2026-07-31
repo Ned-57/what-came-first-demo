@@ -122,7 +122,8 @@ h1 em, h2 em { font-weight: 600; }
 .crew-bio > span { font-family: 'DM Mono'; font-size: 9px; letter-spacing: .12em; }
 .crew-bio h3 { margin: 18px 0 7px; font-family: 'Libre Baskerville', serif; font-size: clamp(30px, 3vw, 43px); }
 .crew-bio p { margin-bottom: 0; font-size: 13px; line-height: 1.75; }
-.crew-bio .crew-role { margin-bottom: 18px; color: var(--rust); font-family: 'DM Mono'; font-size: 9px; font-weight: 500; line-height: 1.5; text-transform: uppercase; letter-spacing: .1em; }
+.crew-bio .crew-role, .mobile-crew-card .crew-role { margin-bottom: 18px; color: var(--rust); font-family: 'DM Mono'; font-size: 9px; font-weight: 500; line-height: 1.5; text-transform: uppercase; letter-spacing: .1em; }
+.mobile-crew-grid { display: none; }
 .crew-welfare-note { display: grid; grid-template-columns: 1.15fr .8fr auto; gap: 4vw; align-items: end; margin-top: clamp(60px, 7vw, 100px); padding: clamp(38px, 4vw, 60px); background: var(--yellow); border: 1px solid var(--ink); }
 .crew-welfare-note h3 { max-width: 560px; margin: 20px 0 18px; font-family: 'Libre Baskerville', serif; font-size: clamp(30px, 3vw, 48px); line-height: 1.05; letter-spacing: -.035em; }
 .crew-welfare-note > div > p:last-child { max-width: 590px; margin-bottom: 0; font-size: 13px; line-height: 1.75; }
@@ -237,16 +238,23 @@ footer small { grid-column: 1 / -1; color: #91a097; font-size: 9px; }
 }
 
 @media (max-width: 600px) {
+  body { overflow-x: hidden; }
   .site-header, .welfare-nav { padding: 0 20px; height: 72px; }
   .site-nav { top: 71px; }
   .brand-mark { font-size: 18px; }
   .brand-question { width: 32px; font-size: 24px; }
   .back-link { font-size: 0; }
   .back-link svg { width: 22px; height: 22px; }
-  .hero { min-height: calc(100svh - 72px); }
-  .hero-panel-copy { inset: auto 10px 30px; }
-  .hero-panel-copy h2 { font-size: clamp(22px, 7.1vw, 43px); }
-  .hero-panel-copy p { margin-top: 11px; font-size: 9px; line-height: 1.4; }
+  .hero { grid-template-columns: 1fr; gap: 14px; min-height: 0; padding: 14px 0; background: var(--cream); }
+  .hero-panel { width: 100%; min-height: 210px; height: clamp(210px, 60vw, 240px); }
+  .hero-panel + .hero-panel { border: 0; }
+  .hero-panel::after { background: linear-gradient(180deg, rgba(16, 28, 24, .08) 18%, rgba(16, 28, 24, .86) 100%); }
+  .hero-panel-trims img { object-position: 52% 47%; }
+  .hero-panel-plants img { object-position: 50% 48%; }
+  .hero-panel-rescued img { object-position: 52% 43%; }
+  .hero-panel-copy { inset: auto 22px 24px; max-width: calc(100% - 44px); }
+  .hero-panel-copy h2 { max-width: 100%; font-size: clamp(40px, 13vw, 56px); font-weight: 800; line-height: .86; }
+  .hero-panel-copy p { max-width: 31ch; margin-top: 10px; font-size: 13px; line-height: 1.45; }
   .section-pad { padding: 85px 22px; }
   .section-heading h2 { font-size: 53px; }
   .split-heading { margin-bottom: 45px; }
@@ -258,9 +266,20 @@ footer small { grid-column: 1 / -1; color: #91a097; font-size: 9px; }
   .plant-grid { grid-template-columns: 1fr; gap: 55px; }
   .plant-card-2 { margin-top: 0; }
   .hen-crew-heading h2 { font-size: 48px; }
-  .crew-bios { grid-template-columns: 1fr; }
-  .crew-bio, .crew-bio + .crew-bio { padding: 30px 0 35px; border-right: 0; border-bottom: 1px solid var(--line); }
-  .crew-bio:last-child { border-bottom: 0; }
+  .hen-crew-heading { padding-bottom: 45px; }
+  .crew-image, .crew-bios { display: none; }
+  .hen-crew-content { padding-top: 0; }
+  .mobile-crew-grid { display: grid; gap: 28px; }
+  .mobile-crew-card { overflow: hidden; background: var(--paper); border: 1px solid var(--line); }
+  .mobile-crew-portrait { height: clamp(270px, 80vw, 320px); margin: 0; overflow: hidden; background: var(--forest); }
+  .mobile-crew-portrait img { height: 100%; object-fit: cover; filter: saturate(.88) contrast(1.02); }
+  .mobile-crew-card:nth-child(1) img { object-position: 50% 42%; }
+  .mobile-crew-card:nth-child(2) img { object-position: 50% 45%; }
+  .mobile-crew-card:nth-child(3) img { object-position: 50% 35%; }
+  .mobile-crew-copy { padding: 22px; }
+  .mobile-crew-copy h3 { margin: 0 0 8px; font-family: 'Libre Baskerville', serif; font-size: 34px; letter-spacing: -.035em; }
+  .mobile-crew-card .crew-role { margin: 0 0 13px; font-size: 9px; }
+  .mobile-crew-copy > p:last-child { margin: 0; font-size: 14px; line-height: 1.65; }
   .crew-welfare-note { grid-template-columns: 1fr; gap: 28px; padding: 35px 25px; }
   .crew-welfare-note .button { width: 100%; white-space: normal; }
   .field-grid { grid-template-columns: 1fr; }

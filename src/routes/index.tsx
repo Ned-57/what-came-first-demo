@@ -62,6 +62,30 @@ const henCrew = [
   },
 ]
 
+const mobileCrew = [
+  {
+    name: 'Corey',
+    role: 'Cuts & Hen Care',
+    bio: 'Precise with a trim, patient with the flock.',
+    image: '/images/crew-corey.jpg',
+    alt: 'Corey cutting a client’s hair in the barber shop',
+  },
+  {
+    name: 'Chris',
+    role: 'Plants & Good Company',
+    bio: 'Keeps the greenery thriving and the shop feeling alive.',
+    image: '/images/crew-chris.jpg',
+    alt: 'Chris watering plants outside the barber shop with a hen on his shoulder',
+  },
+  {
+    name: 'Ned',
+    role: 'Barber, Plants & Hen Care',
+    bio: 'Looks after whatever needs care, from fades to feathers.',
+    image: '/images/crew-ned.jpg',
+    alt: 'Ned caring for hens inside their wooden coop',
+  },
+]
+
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
@@ -262,6 +286,20 @@ function HomePage() {
                 <h3>{member.name}</h3>
                 <p className="crew-role">{member.role}</p>
                 <p>{member.bio}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mobile-crew-grid">
+            {mobileCrew.map((member) => (
+              <article className="mobile-crew-card" key={member.name}>
+                <figure className="mobile-crew-portrait">
+                  <img src={member.image} alt={member.alt} loading="lazy" />
+                </figure>
+                <div className="mobile-crew-copy">
+                  <h3>{member.name}</h3>
+                  <p className="crew-role">{member.role}</p>
+                  <p>{member.bio}</p>
+                </div>
               </article>
             ))}
           </div>
