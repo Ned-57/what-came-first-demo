@@ -3,7 +3,6 @@ import {
   ArrowDownRight,
   ArrowRight,
   Check,
-  Egg,
   Instagram,
   Leaf,
   Scissors,
@@ -29,19 +28,37 @@ const plants = [
     name: 'Swiss Cheese Plant',
     note: 'Big leaves, easy company',
     price: '$28',
-    image: 'https://images.unsplash.com/photo-1614594575810-58f517a0be1c?auto=format&fit=crop&w=900&q=85',
+    image: '/images/plants/swiss-cheese.jpg',
   },
   {
-    name: 'Prayer Plant',
-    note: 'Painted leaves, pet friendly',
+    name: 'Satin Pothos',
+    note: 'Trailing leaves, silver freckles',
     price: '$18',
-    image: 'https://images.unsplash.com/photo-1612363148951-15f16817648f?auto=format&fit=crop&w=900&q=85',
+    image: '/images/plants/satin-pothos.jpg',
   },
   {
-    name: 'Rubber Plant',
-    note: 'Glossy, bold & low fuss',
+    name: 'Boxwood Topiary',
+    note: 'Neat, evergreen & quietly grand',
     price: '$24',
-    image: 'https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?auto=format&fit=crop&w=900&q=85',
+    image: '/images/plants/boxwood-topiary.jpg',
+  },
+]
+
+const henCrew = [
+  {
+    name: 'Corey',
+    role: 'Barber & pasture checker',
+    bio: 'Corey grew up on a chicken farm, swapped feed buckets for clippers, then realised he missed the morning rounds. He now opens the shop and the pasture gate.',
+  },
+  {
+    name: 'Chris',
+    role: 'Plant keeper & rescue softie',
+    bio: 'Chris adopted one scruffy rescue hen and was immediately outnumbered. He keeps the greenhouse thriving and knows every bird by her walk.',
+  },
+  {
+    name: 'Ned',
+    role: 'Front desk & flock favourite',
+    bio: 'Ned wandered in for a haircut, helped catch an adventurous hen, and never really left. He handles bookings, treats, and the occasional escape artist.',
   },
 ]
 
@@ -228,24 +245,39 @@ function HomePage() {
         <p className="stock-note">Our shelf changes weekly. Pop in to see what’s growing.</p>
       </section>
 
-      <section className="eggs-teaser section-pad">
+      <section className="hen-crew-section">
+        <div className="hen-crew-heading section-pad">
+          <p className="eyebrow">The people behind the pasture</p>
+          <h2>Meet the hen crew.</h2>
+          <p>Corey, Chris, and Ned are our expert hen handlers, part-time peacekeepers, and familiar faces around the barbershop.</p>
+        </div>
         <div className="crew-image">
-          <img src="/images/hen-carers.png" alt="Three hen carers with chickens among the shop plants" />
+          <img src="/images/meet-the-hen-crew.png" alt="Corey, Chris, and Ned caring for hens beside the shop greenhouse" />
         </div>
-        <div className="eggs-copy">
-          <p className="eyebrow"><Egg size={14} /> The honest egg</p>
-          <h2>Good eggs come<br />from <em>good days.</em></h2>
-          <p>Our hens scratch, dust-bathe, forage, flap, and generally do chicken things around the shop. If you find an egg, you can keep it.</p>
-          <ul className="egg-facts">
-            <li><Check size={17} /> Open pasture every day</li>
-            <li><Check size={17} /> No cages, ever</li>
-            <li><Check size={17} /> Collected and dated by hand</li>
-          </ul>
-          <Link className="button button-outline" to="/welfare">Read our welfare promise <ArrowRight size={18} /></Link>
-        </div>
-        <div className="eggs-image">
-          <img src="https://images.unsplash.com/photo-1569396116180-210c182bedb8?auto=format&fit=crop&w=1100&q=85" alt="Free range hens exploring green pasture" />
-          <span>Find one? Keep it.</span>
+        <div className="hen-crew-content section-pad">
+          <div className="crew-bios">
+            {henCrew.map((member, index) => (
+              <article className="crew-bio" key={member.name}>
+                <span>0{index + 1}</span>
+                <h3>{member.name}</h3>
+                <p className="crew-role">{member.role}</p>
+                <p>{member.bio}</p>
+              </article>
+            ))}
+          </div>
+          <aside className="crew-welfare-note">
+            <div>
+              <p className="eyebrow">Loved in, never tucked away</p>
+              <h3>Shop hens with room to be hens.</h3>
+              <p>The flock is part of the daily rhythm here: greeting regulars, inspecting the plants, and making sure no quiet corner stays quiet for long.</p>
+            </div>
+            <ul className="egg-facts">
+              <li><Check size={17} /> Open pasture every day</li>
+              <li><Check size={17} /> No cages, ever</li>
+              <li><Check size={17} /> Collected and dated by hand</li>
+            </ul>
+            <Link className="button button-outline" to="/welfare">Read our welfare promise <ArrowRight size={18} /></Link>
+          </aside>
         </div>
       </section>
 
