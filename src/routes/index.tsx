@@ -2,13 +2,10 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import {
   ArrowDownRight,
   ArrowRight,
-  CalendarDays,
   Check,
-  Clock3,
   Egg,
   Instagram,
   Leaf,
-  MapPin,
   Scissors,
   ShoppingBag,
 } from 'lucide-react'
@@ -19,10 +16,12 @@ export const Route = createFileRoute('/')({
 })
 
 const services = [
-  { name: 'The Good Cut', detail: 'Consultation, cut & finish', price: '$42', time: '45 min' },
-  { name: 'Cut + Beard', detail: 'Full cut, beard shape & hot towel', price: '$58', time: '60 min' },
-  { name: 'The Little Chick', detail: 'For ages 12 and under', price: '$28', time: '30 min' },
-  { name: 'Just The Beard', detail: 'Shape, line-up & hot towel', price: '$26', time: '30 min' },
+  { name: 'Classic Haircut', detail: 'Consultation, cut and finish', price: '$42', time: '45 min' },
+  { name: 'Haircut & Beard Trim', detail: 'Full cut, beard shape and line-up', price: '$58', time: '60 min' },
+  { name: 'Skin Fade', detail: 'Skin fade with a clean finish', price: '$48', time: '50 min' },
+  { name: 'Beard Trim', detail: 'Shape, line-up and conditioning', price: '$26', time: '30 min' },
+  { name: 'Kids Haircut', detail: 'For ages 12 and under', price: '$28', time: '30 min' },
+  { name: 'Hot Towel Shave', detail: 'Traditional shave and hot towel', price: '$38', time: '40 min' },
 ]
 
 const plants = [
@@ -98,7 +97,6 @@ function HomePage() {
           <a href="#barber" onClick={() => setMenuOpen(false)}>The barber</a>
           <a href="#plants" onClick={() => setMenuOpen(false)}>House plants</a>
           <Link to="/welfare" onClick={() => setMenuOpen(false)}>Our rescued hens</Link>
-          <a href="#visit" onClick={() => setMenuOpen(false)}>Visit</a>
           <a href="#book" className="nav-book" onClick={() => setMenuOpen(false)}>Book a chair</a>
         </nav>
       </header>
@@ -142,7 +140,7 @@ function HomePage() {
       </div>
 
       <section className="barber-section section-pad" id="barber">
-        <div className="section-heading split-heading">
+        <div className="section-heading split-heading barber-heading">
           <div>
             <p className="eyebrow"><Scissors size={14} /> In the chair</p>
             <h2>A proper cut.<br />No nonsense.</h2>
@@ -151,7 +149,7 @@ function HomePage() {
         </div>
         <div className="service-layout">
           <div className="service-image-wrap">
-            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1100&q=85" alt="Traditional barber tools and grooming products" />
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1300&q=85" alt="Warm, traditional barber shop interior" />
             <span className="image-caption">Good conversation included free</span>
           </div>
           <div className="service-list">
@@ -164,6 +162,44 @@ function HomePage() {
                 <ArrowDownRight size={20} />
               </a>
             ))}
+          </div>
+        </div>
+
+        <div className="booking-panel" id="book">
+          <div className="booking-panel-heading">
+            <p className="eyebrow"><Scissors size={14} /> Book your appointment</p>
+            <h3>Choose your cut.<br />We’ll save the chair.</h3>
+            <p>Send your preferred date and time. We’ll get back to you shortly to confirm.</p>
+          </div>
+          <div className="booking-form-wrap">
+            {formStatus === 'success' ? (
+              <div className="form-success" role="status">
+                <span><Check size={34} /></span>
+                <p className="eyebrow">Request received</p>
+                <h3>Your chair is nearly yours.</h3>
+                <p>Thanks! We’ll be in touch shortly to confirm the date and time.</p>
+                <button className="text-link" type="button" onClick={() => setFormStatus('idle')}>Make another booking <ArrowRight size={17} /></button>
+              </div>
+            ) : (
+              <form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleBooking}>
+                <input type="hidden" name="form-name" value="booking" />
+                <p className="hidden-field"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+                <div className="field-grid">
+                  <label>YOUR NAME<input type="text" name="name" autoComplete="name" placeholder="e.g. Sam Green" required /></label>
+                  <label>EMAIL<input type="email" name="email" autoComplete="email" placeholder="sam@email.com" required /></label>
+                  <label>PHONE<input type="tel" name="phone" autoComplete="tel" placeholder="(555) 123-4567" required /></label>
+                  <label>SERVICE<select name="service" defaultValue="" required><option value="" disabled>Choose a service</option>{services.map((service) => <option key={service.name}>{service.name}</option>)}</select></label>
+                  <label>PREFERRED DATE<input type="date" name="date" required /></label>
+                  <label>PREFERRED TIME<select name="time" defaultValue="" required><option value="" disabled>Choose a time</option><option>Morning (9–12)</option><option>Afternoon (12–3)</option><option>Late afternoon (3–6)</option></select></label>
+                </div>
+                <label>ANYTHING WE SHOULD KNOW?<textarea name="notes" rows={3} placeholder="New style, big occasion, usual trim…" /></label>
+                {formStatus === 'error' && <p className="form-error" role="alert">Something went wrong. Please try again, or call the shop.</p>}
+                <button className="button button-yellow submit-button" type="submit" disabled={formStatus === 'submitting'}>
+                  {formStatus === 'submitting' ? 'Sending request…' : 'Request appointment'} <ArrowRight size={18} />
+                </button>
+                <p className="form-small">No payment needed. We’ll confirm before it’s official.</p>
+              </form>
+            )}
           </div>
         </div>
       </section>
@@ -193,7 +229,9 @@ function HomePage() {
       </section>
 
       <section className="eggs-teaser section-pad">
-        <div className="egg-illustration" aria-hidden="true"><span>WCF</span></div>
+        <div className="crew-image">
+          <img src="/images/hen-carers.png" alt="Three hen carers with chickens among the shop plants" />
+        </div>
         <div className="eggs-copy">
           <p className="eyebrow"><Egg size={14} /> The honest egg</p>
           <h2>Good eggs come<br />from <em>good days.</em></h2>
@@ -208,62 +246,6 @@ function HomePage() {
         <div className="eggs-image">
           <img src="https://images.unsplash.com/photo-1569396116180-210c182bedb8?auto=format&fit=crop&w=1100&q=85" alt="Free range hens exploring green pasture" />
           <span>Find one? Keep it.</span>
-        </div>
-      </section>
-
-      <section className="booking-section" id="book">
-        <div className="booking-intro">
-          <p className="eyebrow light"><CalendarDays size={14} /> Save your seat</p>
-          <h2>Ready for a<br /><em>fresh start?</em></h2>
-          <p>Send us your preferred time. We’ll get back to you shortly to confirm your chair.</p>
-          <div className="booking-details">
-            <span><Clock3 size={18} /> Tue–Fri 9–6 · Sat 8–4</span>
-            <span><MapPin size={18} /> 14 Market Lane, Greenfield</span>
-          </div>
-        </div>
-        <div className="booking-form-wrap">
-          {formStatus === 'success' ? (
-            <div className="form-success" role="status">
-              <span><Check size={34} /></span>
-              <p className="eyebrow">Request received</p>
-              <h3>Your chair is nearly yours.</h3>
-              <p>Thanks! We’ll be in touch shortly to confirm the date and time.</p>
-              <button className="text-link" type="button" onClick={() => setFormStatus('idle')}>Make another booking <ArrowRight size={17} /></button>
-            </div>
-          ) : (
-            <form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleBooking}>
-              <input type="hidden" name="form-name" value="booking" />
-              <p className="hidden-field"><label>Don’t fill this out: <input name="bot-field" /></label></p>
-              <div className="field-grid">
-                <label>YOUR NAME<input type="text" name="name" autoComplete="name" placeholder="e.g. Sam Green" required /></label>
-                <label>EMAIL<input type="email" name="email" autoComplete="email" placeholder="sam@email.com" required /></label>
-                <label>PHONE<input type="tel" name="phone" autoComplete="tel" placeholder="(555) 123-4567" required /></label>
-                <label>SERVICE<select name="service" defaultValue="" required><option value="" disabled>Choose a service</option>{services.map((service) => <option key={service.name}>{service.name}</option>)}</select></label>
-                <label>PREFERRED DATE<input type="date" name="date" required /></label>
-                <label>PREFERRED TIME<select name="time" defaultValue="" required><option value="" disabled>Choose a time</option><option>Morning (9–12)</option><option>Afternoon (12–3)</option><option>Late afternoon (3–6)</option></select></label>
-              </div>
-              <label>ANYTHING WE SHOULD KNOW?<textarea name="notes" rows={3} placeholder="New style, big occasion, usual trim…" /></label>
-              {formStatus === 'error' && <p className="form-error" role="alert">Something went wrong. Please try again, or call the shop.</p>}
-              <button className="button button-yellow submit-button" type="submit" disabled={formStatus === 'submitting'}>
-                {formStatus === 'submitting' ? 'Sending request…' : 'Request appointment'} <ArrowRight size={18} />
-              </button>
-              <p className="form-small">No payment needed. We’ll confirm before it’s official.</p>
-            </form>
-          )}
-        </div>
-      </section>
-
-      <section className="visit-section section-pad" id="visit">
-        <div className="visit-card">
-          <p className="eyebrow"><MapPin size={14} /> Find the shop</p>
-          <h2>Come for a trim,<br />leave with a plant baby under one arm and a hen under the other.</h2>
-          <p>14 Market Lane<br />Greenfield, USA</p>
-          <p><strong>Tue–Fri</strong> 9am–6pm<br /><strong>Saturday</strong> 8am–4pm<br /><strong>Sun–Mon</strong> Gone to the hens</p>
-          <a className="text-link" href="mailto:hello@whatcamefirst.shop">hello@whatcamefirst.shop <ArrowRight size={17} /></a>
-        </div>
-        <div className="visit-image">
-          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1300&q=85" alt="Warm, welcoming barber shop interior" />
-          <div className="open-sign">OPEN<br /><small>COME ON IN</small></div>
         </div>
       </section>
 

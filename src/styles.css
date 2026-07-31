@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT@9..144,500..900,0..100&family=Manrope:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT@9..144,500..900,0..100&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700&display=swap');
 @import "tailwindcss" source("../");
 
 :root {
@@ -67,21 +67,27 @@ h1 em, h2 em { font-weight: 600; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 .section-pad { padding: clamp(90px, 10vw, 160px) 5vw; }
-.section-heading h2, .booking-section h2, .welfare-hero h1, .welfare-cta h2 { font-size: clamp(54px, 6vw, 100px); line-height: .88; letter-spacing: -.055em; margin: 22px 0 0; }
-.split-heading { display: grid; grid-template-columns: 1.5fr .5fr; gap: 10vw; align-items: end; margin-bottom: 70px; }
+.section-heading h2, .welfare-hero h1, .welfare-cta h2 { font-size: clamp(54px, 6vw, 100px); line-height: .88; letter-spacing: -.055em; margin: 22px 0 0; }
+.barber-section { padding-top: clamp(75px, 7vw, 110px); padding-bottom: clamp(80px, 8vw, 125px); }
+.split-heading { display: grid; grid-template-columns: 1.2fr .8fr; gap: 5vw; align-items: end; margin-bottom: 42px; }
 .split-heading > p { font-size: 16px; line-height: 1.75; margin-bottom: 5px; }
-.service-layout { display: grid; grid-template-columns: .82fr 1.18fr; gap: 5vw; align-items: center; }
+.barber-heading h2 { font-family: 'Libre Baskerville', serif; font-weight: 700; font-size: clamp(48px, 5.4vw, 84px); line-height: .96; letter-spacing: -.045em; }
+.service-layout { display: grid; grid-template-columns: .82fr 1.18fr; gap: 4vw; align-items: start; }
 .service-image-wrap { position: relative; }
-.service-image-wrap img { aspect-ratio: 4/5; object-fit: cover; filter: sepia(.1) saturate(.8); }
+.service-image-wrap img { aspect-ratio: 4/5; object-fit: cover; object-position: center; filter: sepia(.08) saturate(.75); }
 .image-caption { position: absolute; left: -18px; bottom: 28px; background: var(--yellow); padding: 11px 15px; font-family: 'DM Mono'; font-size: 9px; text-transform: uppercase; transform: rotate(-3deg); }
 .service-list { border-top: 1px solid var(--line); }
-.service-row { display: grid; grid-template-columns: 35px 1fr 75px 55px 24px; gap: 16px; align-items: center; padding: 25px 5px; border-bottom: 1px solid var(--line); transition: padding .25s, background .25s; }
+.service-row { display: grid; grid-template-columns: 35px 1fr 75px 55px 24px; gap: 16px; align-items: center; padding: 19px 5px; border-bottom: 1px solid var(--line); transition: padding .25s, background .25s; }
 .service-row:hover { padding-left: 15px; padding-right: 15px; background: rgba(255,255,255,.34); }
 .service-number, .service-time { font-family: 'DM Mono'; font-size: 9px; text-transform: uppercase; }
 .service-name { display: flex; flex-direction: column; gap: 5px; }
 .service-name strong { font-family: 'Fraunces'; font-size: 23px; }
 .service-name small { font-size: 11px; color: #5e6b64; }
 .service-price { font-family: 'Fraunces'; font-size: 22px; font-weight: 800; }
+.booking-panel { scroll-margin-top: 30px; display: grid; grid-template-columns: .68fr 1.32fr; margin-top: 70px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: var(--paper); }
+.booking-panel-heading { padding: clamp(45px, 5vw, 75px) clamp(30px, 4vw, 60px); border-right: 1px solid var(--ink); background: var(--yellow); }
+.booking-panel-heading h3 { font-family: 'Libre Baskerville', serif; font-size: clamp(34px, 3.5vw, 54px); line-height: 1.04; letter-spacing: -.04em; margin: 24px 0; }
+.booking-panel-heading > p:last-child { max-width: 390px; margin: 0; font-size: 14px; line-height: 1.75; }
 
 .plants-section { background: var(--forest); color: var(--paper); position: relative; overflow: hidden; }
 .plant-leaf { position: absolute; right: -4vw; top: 30px; font-size: 30vw; line-height: .8; color: rgba(255,255,255,.035); transform: rotate(18deg); }
@@ -101,9 +107,10 @@ h1 em, h2 em { font-weight: 600; }
 .plant-meta p { font-size: 11px; color: #bdc7bb; margin: 0; }
 .stock-note { text-align: center; font-family: 'DM Mono'; text-transform: uppercase; font-size: 9px; letter-spacing: .12em; margin: 70px 0 0; color: var(--sage); }
 
-.eggs-teaser { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 6vw; align-items: center; background: var(--paper); }
-.egg-illustration { width: 100px; aspect-ratio: .72; border: 2px solid var(--ink); border-radius: 50% 50% 47% 47% / 62% 62% 38% 38%; display: grid; place-items: center; transform: rotate(-8deg); }
-.egg-illustration span { font-family: 'DM Mono'; font-size: 10px; border-bottom: 1px solid; }
+.eggs-teaser { display: grid; grid-template-columns: minmax(220px, .78fr) 1.15fr .9fr; gap: 4vw; align-items: center; background: var(--paper); }
+.crew-image { position: relative; }
+.crew-image::after { content: 'Corey, Ned & the crew'; position: absolute; left: -12px; bottom: 18px; padding: 11px 14px; background: var(--yellow); font-family: 'DM Mono'; font-size: 8px; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; transform: rotate(-3deg); }
+.crew-image img { aspect-ratio: 4/5; object-fit: cover; object-position: center; filter: saturate(.82) contrast(1.03); }
 .eggs-copy h2 { font-size: clamp(48px, 5vw, 82px); line-height: .9; letter-spacing: -.05em; margin: 24px 0 31px; }
 .eggs-copy h2 em { color: var(--rust); }
 .eggs-copy > p:not(.eyebrow) { line-height: 1.75; max-width: 560px; }
@@ -114,13 +121,7 @@ h1 em, h2 em { font-weight: 600; }
 .eggs-image img { aspect-ratio: 4/5; object-fit: cover; filter: saturate(.8); }
 .eggs-image span { position: absolute; bottom: -18px; left: -20px; padding: 15px 19px; background: var(--rust); color: white; font-family: 'Fraunces'; font-size: 18px; transform: rotate(-3deg); }
 
-.booking-section { display: grid; grid-template-columns: .8fr 1.2fr; background: var(--rust); color: var(--paper); }
-.booking-intro { padding: clamp(85px, 9vw, 150px) 5vw; display: flex; flex-direction: column; justify-content: center; }
-.booking-intro h2 em { color: var(--yellow); }
-.booking-intro > p:not(.eyebrow) { max-width: 450px; line-height: 1.7; margin: 32px 0; }
-.booking-details { display: grid; gap: 13px; margin-top: 20px; font-family: 'DM Mono'; font-size: 10px; text-transform: uppercase; }
-.booking-details span { display: flex; align-items: center; gap: 10px; }
-.booking-form-wrap { background: var(--cream); color: var(--ink); padding: clamp(70px, 8vw, 120px) 6vw; display: flex; align-items: center; }
+.booking-form-wrap { background: var(--cream); color: var(--ink); padding: clamp(45px, 5vw, 75px); display: flex; align-items: center; }
 .booking-form-wrap form { width: 100%; }
 .field-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 35px; }
 .booking-form-wrap label { display: grid; gap: 9px; margin-bottom: 25px; font-family: 'DM Mono'; font-size: 9px; font-weight: 500; letter-spacing: .12em; }
@@ -138,15 +139,6 @@ h1 em, h2 em { font-weight: 600; }
 .form-success > p:not(.eyebrow) { line-height: 1.7; }
 .form-success .text-link { margin-top: 15px; }
 @keyframes rise { from { opacity: 0; transform: translateY(15px); } }
-
-.visit-section { display: grid; grid-template-columns: .75fr 1.25fr; gap: 3vw; background: var(--yellow); }
-.visit-card { padding: 3vw; border: 1px solid var(--ink); align-self: center; background: var(--cream); transform: rotate(-1.5deg); box-shadow: 8px 9px 0 var(--ink); }
-.visit-card h2 { font-size: clamp(34px, 3.25vw, 52px); line-height: .98; letter-spacing: -.035em; margin: 26px 0; }
-.visit-card p { line-height: 1.8; font-size: 13px; }
-.visit-image { position: relative; }
-.visit-image img { height: 620px; object-fit: cover; filter: saturate(.7); }
-.open-sign { position: absolute; right: 8%; top: 8%; display: grid; place-items: center; width: 130px; aspect-ratio: 1; border-radius: 50%; background: var(--rust); color: white; font-family: 'Fraunces'; font-weight: 800; font-size: 26px; text-align: center; transform: rotate(8deg); }
-.open-sign small { display: block; font-family: 'DM Mono'; font-size: 7px; letter-spacing: .12em; }
 
 footer { background: var(--ink); color: var(--paper); padding: 60px 5vw 35px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 35px; }
 .footer-logo { font-family: 'Fraunces'; font-size: 30px; font-weight: 800; }
@@ -211,13 +203,12 @@ footer small { grid-column: 1 / -1; color: #91a097; font-size: 9px; }
   .hero { min-height: calc(100svh - 82px); }
   .split-heading, .plants-heading { grid-template-columns: 1fr; gap: 30px; }
   .plants-heading > p:last-child { justify-self: start; }
-  .service-layout, .eggs-teaser { grid-template-columns: 1fr; }
+  .service-layout { grid-template-columns: 1fr; }
   .service-image-wrap img { aspect-ratio: 16/10; }
-  .egg-illustration { display: none; }
-  .eggs-image { max-width: 600px; }
-  .booking-section { grid-template-columns: 1fr; }
-  .visit-section { grid-template-columns: 1fr; }
-  .visit-image img { height: 500px; }
+  .booking-panel { grid-template-columns: 1fr; }
+  .booking-panel-heading { border-right: 0; border-bottom: 1px solid var(--ink); }
+  .eggs-teaser { grid-template-columns: minmax(220px, .8fr) 1.2fr; }
+  .eggs-image { display: none; }
   .welfare-hero { grid-template-columns: 1fr; }
   .welfare-hero-image { padding: 0 5vw 7vw; height: 600px; }
   .welfare-seal { left: auto; right: 3vw; }
@@ -244,7 +235,7 @@ footer small { grid-column: 1 / -1; color: #91a097; font-size: 9px; }
   .hero-panel-copy h2 { font-size: clamp(22px, 7.1vw, 43px); }
   .hero-panel-copy p { margin-top: 11px; font-size: 9px; line-height: 1.4; }
   .section-pad { padding: 85px 22px; }
-  .section-heading h2, .booking-section h2 { font-size: 53px; }
+  .section-heading h2 { font-size: 53px; }
   .split-heading { margin-bottom: 45px; }
   .service-row { grid-template-columns: 25px 1fr 45px 20px; gap: 8px; }
   .service-time { display: none; }
@@ -254,11 +245,12 @@ footer small { grid-column: 1 / -1; color: #91a097; font-size: 9px; }
   .plant-grid { grid-template-columns: 1fr; gap: 55px; }
   .plant-card-2 { margin-top: 0; }
   .eggs-teaser { padding-bottom: 110px; }
+  .eggs-teaser { grid-template-columns: 1fr; }
+  .crew-image img { aspect-ratio: 16/10; }
+  .crew-image::after { left: 8px; }
   .field-grid { grid-template-columns: 1fr; }
-  .booking-intro, .booking-form-wrap { padding: 80px 22px; }
-  .visit-card { padding: 35px 25px; }
-  .visit-image img { height: 380px; }
-  .open-sign { width: 100px; font-size: 21px; }
+  .booking-panel { margin-top: 50px; }
+  .booking-panel-heading, .booking-form-wrap { padding: 55px 22px; }
   footer { grid-template-columns: 1fr; gap: 20px; }
   .footer-links { gap: 18px; flex-wrap: wrap; }
   .welfare-hero-copy { padding: 90px 22px 70px; }
